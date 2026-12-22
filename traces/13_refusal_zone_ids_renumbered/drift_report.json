@@ -1,0 +1,156 @@
+{
+  "decision": "STOP",
+  "findings": [
+    {
+      "code": "COL_ADDED_EXPLAINS_GAP",
+      "severity": "adapt",
+      "message": "new numeric column 'cbd_congestion_fee' reduces aggregate gap +1.70% -> -0.43%; recorded as a fee component already inside total_amount",
+      "evidence": {
+        "column": "cbd_congestion_fee",
+        "sum_usd": 1679955.75,
+        "gap_before": 0.017028304585626076,
+        "gap_after": -0.004313005507888787
+      }
+    },
+    {
+      "code": "GAP_OK",
+      "severity": "info",
+      "message": "aggregate gap -0.43% within \u00b13%",
+      "evidence": {
+        "gap_ratio": -0.004313005507888787
+      }
+    },
+    {
+      "code": "BAND_ROWS_OK",
+      "severity": "info",
+      "message": "rows in month = 3.475e+06 within [1500000, 6000000]",
+      "evidence": {
+        "value": 3475204
+      }
+    },
+    {
+      "code": "BAND_MEDIAN_TOTAL_OK",
+      "severity": "info",
+      "message": "median total_amount = 19.95 within [12, 30]",
+      "evidence": {
+        "value": 19.95
+      }
+    },
+    {
+      "code": "BAND_MEAN_REV_OK",
+      "severity": "info",
+      "message": "mean revenue per trip = 22.65 within [12, 40]",
+      "evidence": {
+        "value": 22.651473726434475
+      }
+    },
+    {
+      "code": "BAND_CREDIT_SHARE_OK",
+      "severity": "info",
+      "message": "credit-card (code 1) share = 0.7034 within [0.4, 0.9]",
+      "evidence": {
+        "value": 0.7033765499809508
+      }
+    },
+    {
+      "code": "BAND_NEGATIVE_OK",
+      "severity": "info",
+      "message": "negative total share = 1.8139% <= 5.0000%",
+      "evidence": {
+        "value": 0.018139079029605168
+      }
+    },
+    {
+      "code": "BAND_OUT_OF_MONTH_OK",
+      "severity": "info",
+      "message": "out-of-month row share = 0.0006% <= 0.1000%",
+      "evidence": {
+        "value": 6.330523540051783e-06
+      }
+    },
+    {
+      "code": "BAND_NULLS_OK",
+      "severity": "info",
+      "message": "null share in required columns = 0.0000% <= 0.1000%",
+      "evidence": {
+        "value": 0.0
+      }
+    },
+    {
+      "code": "COVERAGE_OK",
+      "severity": "info",
+      "message": "pickups cover 31/31 days; thinnest day = 0.68 x median",
+      "evidence": {}
+    },
+    {
+      "code": "ZONE_IDS_SUSPECT",
+      "severity": "stop",
+      "message": "only 0.0% of airport-fee trips are picked up in JFK/LGA zones (132,138); expected >= 80%. Zone ids may be renumbered; every zone label would be wrong.",
+      "evidence": {
+        "share": 2.2912866949564198e-05
+      }
+    },
+    {
+      "code": "COMPONENT_NULLS",
+      "severity": "info",
+      "message": "component 'congestion_surcharge' is NULL on 15.5% of in-month rows (treated as 0 in the gap check; revenue uses total_amount and is unaffected). Likely a vendor/segment that does not report it.",
+      "evidence": {
+        "column": "congestion_surcharge",
+        "null_share": 0.155429436660409
+      }
+    },
+    {
+      "code": "COMPONENT_NULLS",
+      "severity": "info",
+      "message": "component 'Airport_fee' is NULL on 15.5% of in-month rows (treated as 0 in the gap check; revenue uses total_amount and is unaffected). Likely a vendor/segment that does not report it.",
+      "evidence": {
+        "column": "Airport_fee",
+        "null_share": 0.155429436660409
+      }
+    },
+    {
+      "code": "DUPLICATES_OK",
+      "severity": "info",
+      "message": "duplicate rows 1 (0.0000%) <= 0.100%",
+      "evidence": {}
+    },
+    {
+      "code": "SEMANTIC_TIPS_OK",
+      "severity": "info",
+      "message": "tip share cash 0.0125% / credit 14.62% as expected (cash tips unrecorded, card tips recorded)",
+      "evidence": {}
+    },
+    {
+      "code": "ZONE_ID_UNMAPPED",
+      "severity": "adapt",
+      "message": "pickup zone ids not in lookup {'266': 1380} (0.040%) bucketed as UNMAPPED_ZONE_n",
+      "evidence": {
+        "ids": {
+          "266": 1380
+        },
+        "share": 0.00039709899044775503
+      }
+    }
+  ],
+  "amendments": {
+    "aliases": {},
+    "add_components": [
+      "cbd_congestion_fee"
+    ],
+    "ignored_columns": [],
+    "payment_buckets": [],
+    "zone_bucket": true,
+    "evidence": {
+      "gap_before_extras": {
+        "gap_cents": 134044246,
+        "gap_ratio": 0.01703
+      },
+      "cbd_congestion_fee": {
+        "sum_cents": 167995575,
+        "gap_ratio_before": 0.01703,
+        "gap_ratio_after": -0.00431
+      }
+    },
+    "note": "not applied"
+  }
+}

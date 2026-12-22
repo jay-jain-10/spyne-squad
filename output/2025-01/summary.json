@@ -1,0 +1,25 @@
+{
+  "month": "2025-01",
+  "status": "ACCEPTED_WITH_ADAPTATIONS",
+  "revenue_definition": "total_amount - tip_amount",
+  "total_trips": 3475204,
+  "total_revenue_usd": 78718492.1,
+  "excluded_out_of_month_rows": 22,
+  "attempts": 1,
+  "builder_claim_matches_verifier": true,
+  "cost": {
+    "sql_calls": 11,
+    "steps_executed": 4,
+    "step_seconds": 2.2,
+    "budgets": {
+      "max_repairs": 3,
+      "max_steps": 14,
+      "max_sql_calls": 60,
+      "max_wall_seconds": 900,
+      "verifier_timeout_seconds": 300
+    }
+  },
+  "adaptations_for_human_review": [
+    "new numeric column 'cbd_congestion_fee' reduces aggregate gap +1.70% -> -0.43%; recorded as a fee component already inside total_amount"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "aliases": {},
+  "add_components": [],
+  "ignored_columns": [],
+  "payment_buckets": [],
+  "zone_bucket": false,
+  "evidence": {
+    "gap_before_extras": {
+      "gap_cents": -127776770,
+      "gap_ratio": -0.01837
+    }
+  }
+}

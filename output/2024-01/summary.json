@@ -1,0 +1,23 @@
+{
+  "month": "2024-01",
+  "status": "ACCEPTED",
+  "revenue_definition": "total_amount - tip_amount",
+  "total_trips": 2964606,
+  "total_revenue_usd": 69566373.74,
+  "excluded_out_of_month_rows": 18,
+  "attempts": 1,
+  "builder_claim_matches_verifier": true,
+  "cost": {
+    "sql_calls": 11,
+    "steps_executed": 4,
+    "step_seconds": 2.5,
+    "budgets": {
+      "max_repairs": 3,
+      "max_steps": 14,
+      "max_sql_calls": 60,
+      "max_wall_seconds": 900,
+      "verifier_timeout_seconds": 300
+    }
+  },
+  "adaptations_for_human_review": []
+}

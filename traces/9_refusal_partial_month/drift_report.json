@@ -1,0 +1,139 @@
+{
+  "decision": "STOP",
+  "findings": [
+    {
+      "code": "COL_ADDED_UNEXPLAINED_MATERIAL",
+      "severity": "stop",
+      "message": "new numeric column 'cbd_congestion_fee' sums to 1.85% of revenue (> 0.5%) and does not explain the gap; its meaning is unknown",
+      "evidence": {
+        "column": "cbd_congestion_fee",
+        "sum_usd": 705905.25,
+        "share": 0.01847598980469539
+      }
+    },
+    {
+      "code": "GAP_OK",
+      "severity": "info",
+      "message": "aggregate gap +0.94% within \u00b13%",
+      "evidence": {
+        "gap_ratio": 0.009383930711004573
+      }
+    },
+    {
+      "code": "BAND_ROWS_OK",
+      "severity": "info",
+      "message": "rows in month = 1.68e+06 within [1500000, 6000000]",
+      "evidence": {
+        "value": 1679916
+      }
+    },
+    {
+      "code": "BAND_MEDIAN_TOTAL_OK",
+      "severity": "info",
+      "message": "median total_amount = 20 within [12, 30]",
+      "evidence": {
+        "value": 20.0
+      }
+    },
+    {
+      "code": "BAND_MEAN_REV_OK",
+      "severity": "info",
+      "message": "mean revenue per trip = 22.74 within [12, 40]",
+      "evidence": {
+        "value": 22.74317701004098
+      }
+    },
+    {
+      "code": "BAND_CREDIT_SHARE_OK",
+      "severity": "info",
+      "message": "credit-card (code 1) share = 0.7278 within [0.4, 0.9]",
+      "evidence": {
+        "value": 0.7277851987837487
+      }
+    },
+    {
+      "code": "BAND_NEGATIVE_OK",
+      "severity": "info",
+      "message": "negative total share = 2.0386% <= 5.0000%",
+      "evidence": {
+        "value": 0.020385543086678143
+      }
+    },
+    {
+      "code": "BAND_OUT_OF_MONTH_OK",
+      "severity": "info",
+      "message": "out-of-month row share = 0.0013% <= 0.1000%",
+      "evidence": {
+        "value": 1.2500468767578784e-05
+      }
+    },
+    {
+      "code": "BAND_NULLS_OK",
+      "severity": "info",
+      "message": "null share in required columns = 0.0000% <= 0.1000%",
+      "evidence": {
+        "value": 0.0
+      }
+    },
+    {
+      "code": "PARTIAL_MONTH",
+      "severity": "stop",
+      "message": "pickups cover 16 of 31 calendar days; thinnest day has 0.78 x the median day's rows (min 0.5): missing or truncated day(s)",
+      "evidence": {
+        "days_covered": 16,
+        "days_in_month": 31,
+        "daily_min_over_median": 0.7838820987137773
+      }
+    },
+    {
+      "code": "ZONE_IDS_OK",
+      "severity": "info",
+      "message": "96.2% of airport-fee trips are in JFK/LGA zones",
+      "evidence": {}
+    },
+    {
+      "code": "COMPONENT_NULLS",
+      "severity": "info",
+      "message": "component 'congestion_surcharge' is NULL on 11.7% of in-month rows (treated as 0 in the gap check; revenue uses total_amount and is unaffected). Likely a vendor/segment that does not report it.",
+      "evidence": {
+        "column": "congestion_surcharge",
+        "null_share": 0.1167617904704759
+      }
+    },
+    {
+      "code": "COMPONENT_NULLS",
+      "severity": "info",
+      "message": "component 'Airport_fee' is NULL on 11.7% of in-month rows (treated as 0 in the gap check; revenue uses total_amount and is unaffected). Likely a vendor/segment that does not report it.",
+      "evidence": {
+        "column": "Airport_fee",
+        "null_share": 0.1167617904704759
+      }
+    },
+    {
+      "code": "DUPLICATES_OK",
+      "severity": "info",
+      "message": "duplicate rows 0 (0.0000%) <= 0.100%",
+      "evidence": {}
+    },
+    {
+      "code": "SEMANTIC_TIPS_OK",
+      "severity": "info",
+      "message": "tip share cash 0.0144% / credit 14.62% as expected (cash tips unrecorded, card tips recorded)",
+      "evidence": {}
+    }
+  ],
+  "amendments": {
+    "aliases": {},
+    "add_components": [],
+    "ignored_columns": [],
+    "payment_buckets": [],
+    "zone_bucket": false,
+    "evidence": {
+      "gap_before_extras": {
+        "gap_cents": 35852834,
+        "gap_ratio": 0.00938
+      }
+    },
+    "note": "not applied"
+  }
+}

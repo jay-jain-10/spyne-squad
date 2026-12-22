@@ -1,0 +1,26 @@
+{
+  "month": "2026-09",
+  "status": "ACCEPTED_WITH_ADAPTATIONS",
+  "revenue_definition": "total_amount - tip_amount",
+  "total_trips": 3876022,
+  "total_revenue_usd": 113768573.38,
+  "excluded_out_of_month_rows": 22,
+  "attempts": 1,
+  "builder_claim_matches_verifier": true,
+  "cost": {
+    "sql_calls": 13,
+    "steps_executed": 4,
+    "step_seconds": 2.4,
+    "budgets": {
+      "max_repairs": 3,
+      "max_steps": 14,
+      "max_sql_calls": 60,
+      "max_wall_seconds": 900,
+      "verifier_timeout_seconds": 300
+    }
+  },
+  "adaptations_for_human_review": [
+    "new numeric column 'cbd_congestion_fee' reduces aggregate gap +4.41% -> +2.49%; recorded as a fee component already inside total_amount",
+    "new column 'request_source' is populated on 30.7% of rows covering 37.8% of revenue (top values {'HV0003': 709010, 'HV0005': 408034, 'A': 63426, 'EH0004': 8733, 'CC': 580}); a new segment of trips. Revenue number is unaffected (total_amount), but finance should decide whether to split by it."
+  ]
+}

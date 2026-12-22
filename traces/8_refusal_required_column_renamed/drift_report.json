@@ -1,0 +1,26 @@
+{
+  "decision": "STOP",
+  "findings": [
+    {
+      "code": "COL_MISSING",
+      "severity": "stop",
+      "message": "required column 'PULocationID' absent; refusing to guess a replacement",
+      "evidence": {
+        "canonical": "PULocationID",
+        "closest_names": [
+          "DOLocationID",
+          "RatecodeID"
+        ]
+      }
+    }
+  ],
+  "amendments": {
+    "aliases": {},
+    "add_components": [],
+    "ignored_columns": [],
+    "payment_buckets": [],
+    "zone_bucket": false,
+    "evidence": {},
+    "note": "not applied"
+  }
+}

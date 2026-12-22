@@ -1,0 +1,20 @@
+{
+  "aliases": {},
+  "add_components": [
+    "cbd_congestion_fee"
+  ],
+  "ignored_columns": [],
+  "payment_buckets": [],
+  "zone_bucket": false,
+  "evidence": {
+    "gap_before_extras": {
+      "gap_cents": 134044246,
+      "gap_ratio": 0.01703
+    },
+    "cbd_congestion_fee": {
+      "sum_cents": 167995575,
+      "gap_ratio_before": 0.01703,
+      "gap_ratio_after": -0.00431
+    }
+  }
+}

@@ -1,0 +1,6 @@
+.venv/
+data/*.parquet
+data/fixtures/
+__pycache__/
+runs/
+.DS_Store

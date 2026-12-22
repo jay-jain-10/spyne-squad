@@ -1,0 +1,124 @@
+{
+  "decision": "PASS",
+  "findings": [
+    {
+      "code": "GAP_OK",
+      "severity": "info",
+      "message": "aggregate gap -1.84% within \u00b13%",
+      "evidence": {
+        "gap_ratio": -0.018367605371750112
+      }
+    },
+    {
+      "code": "BAND_ROWS_OK",
+      "severity": "info",
+      "message": "rows in month = 2.965e+06 within [1500000, 6000000]",
+      "evidence": {
+        "value": 2964606
+      }
+    },
+    {
+      "code": "BAND_MEDIAN_TOTAL_OK",
+      "severity": "info",
+      "message": "median total_amount = 20.1 within [12, 30]",
+      "evidence": {
+        "value": 20.1
+      }
+    },
+    {
+      "code": "BAND_MEAN_REV_OK",
+      "severity": "info",
+      "message": "mean revenue per trip = 23.47 within [12, 40]",
+      "evidence": {
+        "value": 23.465638853864558
+      }
+    },
+    {
+      "code": "BAND_CREDIT_SHARE_OK",
+      "severity": "info",
+      "message": "credit-card (code 1) share = 0.7822 within [0.4, 0.9]",
+      "evidence": {
+        "value": 0.7822408778771951
+      }
+    },
+    {
+      "code": "BAND_NEGATIVE_OK",
+      "severity": "info",
+      "message": "negative total share = 1.1976% <= 5.0000%",
+      "evidence": {
+        "value": 0.011975621718366622
+      }
+    },
+    {
+      "code": "BAND_OUT_OF_MONTH_OK",
+      "severity": "info",
+      "message": "out-of-month row share = 0.0006% <= 0.1000%",
+      "evidence": {
+        "value": 6.071596263134887e-06
+      }
+    },
+    {
+      "code": "BAND_NULLS_OK",
+      "severity": "info",
+      "message": "null share in required columns = 0.0000% <= 0.1000%",
+      "evidence": {
+        "value": 0.0
+      }
+    },
+    {
+      "code": "COVERAGE_OK",
+      "severity": "info",
+      "message": "pickups cover 31/31 days; thinnest day = 0.70 x median",
+      "evidence": {}
+    },
+    {
+      "code": "ZONE_IDS_OK",
+      "severity": "info",
+      "message": "95.3% of airport-fee trips are in JFK/LGA zones",
+      "evidence": {}
+    },
+    {
+      "code": "COMPONENT_NULLS",
+      "severity": "info",
+      "message": "component 'congestion_surcharge' is NULL on 4.7% of in-month rows (treated as 0 in the gap check; revenue uses total_amount and is unaffected). Likely a vendor/segment that does not report it.",
+      "evidence": {
+        "column": "congestion_surcharge",
+        "null_share": 0.047278457913125724
+      }
+    },
+    {
+      "code": "COMPONENT_NULLS",
+      "severity": "info",
+      "message": "component 'Airport_fee' is NULL on 4.7% of in-month rows (treated as 0 in the gap check; revenue uses total_amount and is unaffected). Likely a vendor/segment that does not report it.",
+      "evidence": {
+        "column": "Airport_fee",
+        "null_share": 0.047278457913125724
+      }
+    },
+    {
+      "code": "DUPLICATES_OK",
+      "severity": "info",
+      "message": "duplicate rows 0 (0.0000%) <= 0.100%",
+      "evidence": {}
+    },
+    {
+      "code": "SEMANTIC_TIPS_OK",
+      "severity": "info",
+      "message": "tip share cash 0.0100% / credit 14.76% as expected (cash tips unrecorded, card tips recorded)",
+      "evidence": {}
+    }
+  ],
+  "amendments": {
+    "aliases": {},
+    "add_components": [],
+    "ignored_columns": [],
+    "payment_buckets": [],
+    "zone_bucket": false,
+    "evidence": {
+      "gap_before_extras": {
+        "gap_cents": -127776770,
+        "gap_ratio": -0.01837
+      }
+    }
+  }
+}
