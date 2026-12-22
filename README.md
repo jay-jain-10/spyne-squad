@@ -38,7 +38,7 @@ Re-running the same command resumes from checkpoints; `--fresh` discards them.
 | `traces/14_real_2026-09_…` | real 2026-09: new `request_source` column on 31% of rows → accepted, loudly flagged (`output/2026-09/` too) |
 | `traces/11_adapt_*` | adaptations that DO change the build: required column case-rename (alias), rare new payment code (`UNMAPPED_CODE_7` row) |
 | `NOTE.md` | the two-page design note |
-| `WALKTHROUGH.md`, `tools/demo.sh` | presenter guide: 45-minute agenda, live-demo script, Q&A prep |
+| `tools/demo.sh` | runs the walkthrough below end to end (Enter between steps; `DEMO_NOPAUSE=1` to skip pauses, about 1 min) |
 
 **Warning:** `tools/make_traces.sh` deletes and regenerates `traces/` and `output/`.
 
@@ -72,3 +72,17 @@ contract/contract.json  revenue definition, bands, policy, budgets (human-owned)
 * Bands were calibrated on 2024-01, 2024-07, 2025-01, 2025-06, 2025-10; wide on purpose (they catch units/semantics, not 5% wobble).
 * Agents are deterministic roles with separate tools and information, not LLM calls (see NOTE.md for why, and where an LLM would fit).
 * The squad needs the full month's rows in memory for the verifier (≈4M rows × 6 columns); a laptop is fine.
+
+## Try it yourself (what `tools/demo.sh` runs)
+After `./run.sh 2025-01` and `.venv/bin/python tools/make_fixtures.py`:
+```bash
+./run.sh 2025-03 --tag demo_a                                                          # unseen month: new fee column adapted, re-proven by the verifier
+./run.sh 2026-09 --tag demo_b                                                          # real new column request_source: accepted and flagged
+./run.sh 2025-01 --source data/fixtures/payment_codes_swapped.parquet --tag demo_c     # exit 2, REFUSAL.md, no out/
+./run.sh 2025-01 --source data/fixtures/missing_day.parquet --tag demo_d               # exit 2: one day missing
+.venv/bin/python tools/verifier_mutation_test.py && .venv/bin/python tests/test_squad.py   # verifier rejects 14/14 corruptions
+./run.sh 2024-01 --tag demo_f --fault leak_out_of_month                                # repair loop: fixed on attempt 2
+./run.sh 2024-01 --tag demo_g --fault leak_then_corrupt                                # RETRIES_EXHAUSTED, exit 2
+./run.sh 2024-01 --tag demo_h --crash-after build#1; ./run.sh 2024-01 --tag demo_h     # killed (137), then resumed
+```
+Each run writes `runs/<tag>/` with `trace.md`, `trace.jsonl`, `state.db` and either `out/` or `REFUSAL.md`.
